@@ -9,7 +9,19 @@
  * -------------------------------------------
  */
 :root {
+  /* Brand color (replace #00A1E9 with exact hex if available) */
+  --pukunui: #00A1E9;
 
+  --ion-color-primary: var(--pukunui);
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-shade: #008FCC;
+  --ion-color-primary-tint: #33B9F0;
+
+  --ion-color-secondary: #0A84FF;
+  --ion-color-secondary-contrast: #ffffff;
+
+  --ion-background-color: #ffffff;
+  --ion-text-color: #121212;
 }
 
 /*
@@ -17,5 +29,16 @@
  * -------------------------------------------
  */
 :root.dark {
+  --pukunui: #00A1E9;
 
+  --ion-color-primary: var(--pukunui);
+  --ion-color-primary-contrast: #000000;
+  --ion-color-primary-shade: #007BB3;
+  --ion-color-primary-tint: #3FC9FF;
+
+  --ion-color-secondary: #66B8FF;
+  --ion-color-secondary-contrast: #000000;
+
+  --ion-background-color: #0f1720;
+  --ion-text-color: #e6eef6;
 }

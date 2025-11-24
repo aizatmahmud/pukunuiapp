@@ -1,14 +1,14 @@
 {
     "name": "moodlemobile",
     "version": "5.1.0",
-    "description": "The official app for Moodle.",
+    "description": "The official app for Pukunui LMS.",
     "author": {
-        "name": "Moodle Pty Ltd.",
-        "email": "mobile@moodle.com"
+        "name": "Pukunui Sdn Bhd",
+        "email": "hello.my@pukunui.com"
     },
     "repository": {
         "type": "git",
-        "url": "https://github.com/moodlehq/moodleapp.git"
+        "url": "https://github.com/aizatmahmud/pukunuiapp.git"
     },
     "license": "Apache-2.0",
     "licenses": [
@@ -37,7 +37,7 @@
         "lint": "NODE_OPTIONS=--max-old-space-size=8192 ng lint",
         "ionic:serve:before": "gulp",
         "ionic:serve": "cross-env-shell ./scripts/serve.sh",
-        "ionic:build:before": "gulp",
+        "ionic:build:before": "npm run prod --prefix cordova-plugin-moodleapp && ionic cordova plugin add cordova-plugin-moodleapp && gulp",
         "postinstall": "patch-package && cd cordova-plugin-moodleapp && npm install",
         "lang:update-langpacks": "./scripts/update_langpacks.sh",
         "lang:detect-langpacks": "./scripts/update_langpacks.sh detect",
@@ -94,7 +94,6 @@
         "@types/dom-mediacapture-record": "1.0.7",
         "chart.js": "4.5.0",
         "cordova": "12.0.0",
-        "cordova-android": "14.0.1",
         "cordova-clipboard": "1.3.0",
         "cordova-ios": "7.1.1",
         "cordova-plugin-add-swift-support": "2.0.2",
@@ -146,10 +145,12 @@
         "angular-eslint": "20.3.0",
         "circular-dependency-plugin": "5.2.2",
         "concurrently": "9.2.1",
+        "cordova-android": "^14.0.1",
         "cordova-plugin-moodleapp": "file:cordova-plugin-moodleapp",
+        "cordova-res": "^0.15.4",
         "cross-env": "10.0.0",
         "es-check": "9.4.4",
-        "es6-promise-plugin": "4.2.2",
+        "es6-promise-plugin": "^4.2.2",
         "eslint": "9.36.0",
         "eslint-plugin-header": "3.1.1",
         "eslint-plugin-jest": "29.0.1",
@@ -181,8 +182,8 @@
     },
     "cordova": {
         "platforms": [
-            "android",
-            "ios"
+            "ios",
+            "android"
         ],
         "plugins": {
             "@moodlehq/cordova-plugin-advanced-http": {
@@ -221,17 +222,14 @@
             "cordova-plugin-local-notification": {
                 "ANDROID_SUPPORT_V4_VERSION": "26.+"
             },
-            "cordova-plugin-moodleapp": {
-                "ANDROIDX_VERSION": "1.0.0",
-                "ANDROIDX_APPCOMPAT_VERSION": "1.3.1"
-            },
             "cordova-plugin-network-information": {},
             "cordova-plugin-prevent-override": {},
             "cordova-plugin-screen-orientation": {},
             "cordova-plugin-wkuserscript": {},
             "cordova-plugin-wkwebview-cookies": {},
             "cordova-sqlite-storage": {},
-            "nl.kingsquare.cordova.background-audio": {}
+            "nl.kingsquare.cordova.background-audio": {},
+            "cordova-plugin-moodleapp": {}
         }
     }
 }
